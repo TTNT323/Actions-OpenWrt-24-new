@@ -1,0 +1,286 @@
+## build-1.log 里 warp 附近
+149- make[3] -C package/network/utils/iw compile
+150- make[3] -C package/system/opkg host-compile
+151- make[3] -C package/libs/libubox compile
+152- make[3] -C package/kernel/linux compile
+153- make[3] -C package/utils/util-linux compile
+154- make[3] -C package/utils/jsonfilter compile
+155- make[3] -C package/system/usign compile
+156- make[3] -C package/emortal/autocore compile
+157- make[3] -C package/network/utils/nftables compile
+158- make[3] -C package/kernel/cryptodev-linux compile
+159- make[3] -C package/libs/libnetfilter-conntrack compile
+160- make[3] -C package/network/utils/iptables compile
+161- make[3] -C package/libs/libbpf compile
+162- make[3] -C package/mtk/applications/luci-app-turboacc-mtk compile
+163- make[3] -C package/mtk/drivers/warp compile
+164:    ERROR: package/mtk/drivers/warp failed to build.
+165-make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+166-make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
+167-[fix] 未识别错误模式，仅执行 make defconfig 重试
+168-tmp/.config-package.in:102584:error: recursive dependency detected!
+169-tmp/.config-package.in:102584:	symbol PACKAGE_dnsdist depends on PACKAGE_dnsdist
+170-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+171-subsection "Kconfig recursive dependency limitations"
+172-
+173-tmp/.config-package.in:102614:error: recursive dependency detected!
+174-tmp/.config-package.in:102614:	symbol PACKAGE_dnsdist-full depends on PACKAGE_dnsdist-full
+175-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+176-subsection "Kconfig recursive dependency limitations"
+177-
+178-tmp/.config-package.in:101092:error: recursive dependency detected!
+179-tmp/.config-package.in:101092:	symbol PACKAGE_snort3 depends on PACKAGE_snort3
+180-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+181-subsection "Kconfig recursive dependency limitations"
+182-
+183-tmp/.config-package.in:103044:error: recursive dependency detected!
+184-tmp/.config-package.in:103044:	symbol PACKAGE_knot-resolver depends on PACKAGE_knot-resolver
+185-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+186-subsection "Kconfig recursive dependency limitations"
+187-
+188-tmp/.config-package.in:100965:error: recursive dependency detected!
+189-tmp/.config-package.in:100965:	symbol PACKAGE_openappid depends on PACKAGE_openappid
+190-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+191-subsection "Kconfig recursive dependency limitations"
+192-
+193-#
+194-# No change to .config
+195-#
+196-[fix] 修复完成
+
+## 单核 V=s 重编 warp
+make[2]: Entering directory '/workdir/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/workdir/openwrt/scripts/config'
+make[1]: Entering directory '/workdir/openwrt'
++ mkdir -p /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ cd /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ mkdir -p bin lib stamp usr/include usr/lib
+mkdir -p /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/stamp
+touch /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/.prepared
+make[2]: Entering directory '/workdir/openwrt/package/libs/toolchain'
+echo "libc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libgcc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libatomic" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libstdcpp" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libpthread" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "librt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+make[2]: Leaving directory '/workdir/openwrt/package/libs/toolchain'
+time: package/libs/toolchain/compile#0.07#0.09#0.15
+make[2]: Entering directory '/workdir/openwrt/package/firmware/linux-firmware'
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.prepared_901dabf9bdbb4b324d4760a75dd8c715_6664517399ebbbc92a37c5bb081b5c53_check
+. /workdir/openwrt/include/shell.sh; xzcat /workdir/openwrt/dl/linux-firmware-20260221.tar.xz | tar -C /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.. -xf -
+[ ! -d ./src/ ] || cp -fpR ./src/. /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.prepared_901dabf9bdbb4b324d4760a75dd8c715_6664517399ebbbc92a37c5bb081b5c53
+rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.configured_*
+rm -f /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.linux-firmware_installed
+(cd /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/./; if [ -x ./configure ]; then find /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ -name config.guess | xargs -r chmod u+w; find /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ -name config.guess | xargs -r -n1 cp --remove-destination /workdir/openwrt/scripts/config.guess; find /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ -name config.sub | xargs -r chmod u+w; find /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ -name config.sub | xargs -r -n1 cp --remove-destination /workdir/openwrt/scripts/config.sub; AR="aarch64-openwrt-linux-musl-gcc-ar" AS="aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221=linux-firmware-20260221 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="aarch64-openwrt-linux-musl-gcc" GCC="aarch64-openwrt-linux-musl-gcc" CXX="aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221=linux-firmware-20260221 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221=linux-firmware-20260221 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro " CPPFLAGS="-I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify " LDFLAGS="-L/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/lib -L/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/lib -fuse-ld=bfd -znow -zrelro "   ./configure --target=aarch64-openwrt-linux --host=aarch64-openwrt-linux --build=x86_64-pc-linux-gnu --disable-dependency-tracking --program-prefix="" --program-suffix="" --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --libexecdir=/usr/lib --sysconfdir=/etc --datadir=/usr/share --localstatedir=/var --mandir=/usr/man --infodir=/usr/info --disable-nls  ; fi; )
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.configured_68b329da9893e34099c7d8ad5cb9c940
+rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.built
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.built_check
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.built
+rm -rf /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware
+/workdir/openwrt/scripts/ipkg-remove eip197-mini-firmware /workdir/openwrt/bin/packages/aarch64_cortex-a53/base/eip197-mini-firmware_20260221-r2_aarch64_cortex-a53.ipk
+removed '/workdir/openwrt/bin/packages/aarch64_cortex-a53/base/eip197-mini-firmware_20260221-r2_aarch64_cortex-a53.ipk'
+mkdir -p /workdir/openwrt/bin/targets/mediatek/filogic/packages /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo
+install -d -m0755 /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware/lib/firmware/inside-secure/eip197_minifw
+install -m0644 /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/inside-secure/eip197_minifw/ifpp.bin /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/inside-secure/eip197_minifw/ipue.bin /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware/lib/firmware/inside-secure/eip197_minifw
+find /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware -name 'CVS' -o -name '.svn' -o -name '.#*' -o -name '*~'| xargs -r rm -rf
+: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware
+install -d -m0755 /workdir/openwrt/bin/packages/aarch64_cortex-a53/base/tmp
+mkdir -p /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware/CONTROL
+(cd /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware/CONTROL; ( echo "$CONTROL"; printf "Description: "; echo "$DESCRIPTION" | sed -e 's,^[[:space:]]*, ,g'; ) > control; chmod 644 control; ( echo "#!/bin/sh"; echo "[ \"\${IPKG_NO_SCRIPT}\" = \"1\" ] && exit 0"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo "default_postinst \$0 \$@"; ) > postinst; ( echo "#!/bin/sh"; echo "[ -s "\${IPKG_INSTROOT}/lib/functions.sh" ] || exit 0"; echo ". \${IPKG_INSTROOT}/lib/functions.sh"; echo "default_prerm \$0 \$@"; ) > prerm; chmod 0755 postinst prerm;  )
+/workdir/openwrt/staging_dir/host/bin/fakeroot /workdir/openwrt/staging_dir/host/bin/bash /workdir/openwrt/scripts/ipkg-build -m "" /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware /workdir/openwrt/bin/packages/aarch64_cortex-a53/base
+Packaged contents of /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/ipkg-aarch64_cortex-a53/eip197-mini-firmware into /workdir/openwrt/bin/packages/aarch64_cortex-a53/base/eip197-mini-firmware_20260221-r2_aarch64_cortex-a53.ipk
+rm -rf /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware.installed /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware
+mkdir -p /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware
+install -d -m0755 /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware/lib/firmware/inside-secure/eip197_minifw
+install -m0644 /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/inside-secure/eip197_minifw/ifpp.bin /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/inside-secure/eip197_minifw/ipue.bin /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware/lib/firmware/inside-secure/eip197_minifw
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware.installed
+mkdir -p /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/root-mediatek/stamp
+SHELL= flock /workdir/openwrt/tmp/.root-copy.flock -c 'cp -fpR /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20260221/.pkgdir/eip197-mini-firmware/. /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/root-mediatek/'
+touch /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/root-mediatek/stamp/.eip197-mini-firmware_installed
+echo "eip197-mini-firmware" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux-firmware.default.install
+make[2]: Leaving directory '/workdir/openwrt/package/firmware/linux-firmware'
+time: package/firmware/linux-firmware/compile#20.55#3.88#22.62
+make[2]: Entering directory '/workdir/openwrt/package/kernel/gpio-button-hotplug'
+echo "kmod-gpio-button-hotplug" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/gpio-button-hotplug.default.install
+make[2]: Leaving directory '/workdir/openwrt/package/kernel/gpio-button-hotplug'
+time: package/kernel/gpio-button-hotplug/compile#0.09#0.08#0.15
+make[2]: Entering directory '/workdir/openwrt/package/network/utils/wireless-tools'
+echo "wireless-tools" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/wireless-tools.default.install
+make[2]: Leaving directory '/workdir/openwrt/package/network/utils/wireless-tools'
+time: package/network/utils/wireless-tools/compile#0.07#0.10#0.15
+make[2]: Entering directory '/workdir/openwrt/package/kernel/linux'
+echo "kernel" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ata-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-scsi-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-acompress" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-aead" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-arc4" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-authenc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-blake2b" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ccm" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-cmac" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-crc32c" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ctr" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-des" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ecb" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-gcm" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-gf128" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-ghash" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-hash" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-hmac" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-hw-safexcel" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-kpp" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-chacha20" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-chacha20poly1305" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-curve25519" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-lib-poly1305" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-manager" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-md4" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-md5" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-null" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-rng" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-geniv" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-seqiv" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha1" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha3" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha256" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-sha512" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-user" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-crypto-xxhash" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-autofs4" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-btrfs" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-exfat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-ext4" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-ntfs3" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-fs-vfat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-hwmon-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-leds-gpio" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-crc-ccitt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-crc16" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-crc32c" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-lzo" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-xxhash" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-zstd" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-raid6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-xor" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-textsearch" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-zlib-inflate" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-lib-zlib-deflate" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-asn1-decoder" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-libphy" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mii" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-phy-aquantia" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-macvlan" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-dummy" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ifb" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mediatek_hnat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-reject" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-reject6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conncount" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-ipt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-ipt6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conntrack" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conntrack6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-dup-inet" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-log" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-log6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-nat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-nat6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-flow" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-socket" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-tproxy" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-conntrack" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-conntrack-extra" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-filter" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-offload" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-ipopt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-ipset" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-ipvs" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-nat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-raw6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-nat6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-nat-extra" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-nathelper" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-nathelper-extra" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-tproxy" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-tee" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-u32" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-iprange" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-extra" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-physdev" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ip6tables" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ip6tables-extra" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-br-netfilter" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ebtables" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ebtables-ipv4" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ebtables-ipv6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nfnetlink" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nf-conntrack-netlink" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ipt-hashlimit" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-nat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-offload" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-fib" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-socket" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-tproxy" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nft-compat" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-bonding" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-udptunnel4" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-udptunnel6" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-tun" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-veth" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-slhc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-ppp" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-pppox" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-pppoe" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-mppe" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-sched-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-tcp-bbr" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-netlink-diag" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-inet-diag" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-wireguard" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-base" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-cp437" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-iso8859-1" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-nls-utf8" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-zram" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-core" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-ehci" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb2" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-storage" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-storage-extras" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-storage-uas" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net-cdc-ether" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-net-rndis" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb3" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-xhci-hcd" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+echo "kmod-usb-xhci-mtk" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/linux.default.install
+make[2]: Leaving directory '/workdir/openwrt/package/kernel/linux'
+time: package/kernel/linux/compile#1.38#0.15#1.53
+make[2]: Entering directory '/workdir/openwrt/package/mtk/drivers/warp'
+rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/.built
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/.built_check
+make -C "/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133" V=1 KCFLAGS="-fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl=target-aarch64_cortex-a53_musl -fno-caller-saves " HOSTCFLAGS="-O2 -I/workdir/openwrt/staging_dir/host/include -I/workdir/openwrt/staging_dir/hostpkg/include -I/workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/host/include -Wall -Wmissing-prototypes -Wstrict-prototypes" CROSS_COMPILE="aarch64-openwrt-linux-musl-" ARCH="arm64" KBUILD_HAVE_NLS=no KBUILD_BUILD_USER="" KBUILD_BUILD_HOST="" KBUILD_BUILD_TIMESTAMP="Sun Nov 29 10:53:20 2026" KBUILD_BUILD_VERSION="0" KBUILD_HOSTLDFLAGS="-L/workdir/openwrt/staging_dir/host/lib" CONFIG_SHELL="bash" V=''  cmd_syscalls= KBUILD_EXTRA_SYMBOLS="/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/symvers/conninfra.symvers /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/symvers/cryptodev-linux.symvers /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/symvers/gpio-button-hotplug.symvers" CC="aarch64-openwrt-linux-musl-gcc" KERNELRELEASE=6.6.133 M="/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp" CONFIG_WARP_VERSION=2 CONFIG_WARP_DBG_SUPPORT=y CONFIG_WED_HW_RRO_SUPPORT=y CONFIG_MTK_MEMORY_SHRINK=y CONFIG_WARP_CHIPSET="mt7981"   modules
+make[3]: Entering directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133'
+  CC [M]  /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/warp_main.o
+/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/warp_main.c: In function 'warp_register_client':
+/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/warp_main.c:1023:25: error: assignment to 'int (*)(struct platform_device *)' from incompatible pointer type 'void (*)(struct platform_device *)' [-Werror=incompatible-pointer-types]
+ 1023 |         pdriver->remove = warp_remove;
+      |                         ^
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:243: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/warp_main.o] Error 1
+make[4]: *** [/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133/Makefile:1933: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp] Error 2
+make[3]: *** [Makefile:234: __sub-make] Error 2
+make[3]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133'
+make[2]: *** [Makefile:75: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/.built] Error 2
+make[2]: Leaving directory '/workdir/openwrt/package/mtk/drivers/warp'
+time: package/mtk/drivers/warp/compile#0.94#0.39#1.32
+    ERROR: package/mtk/drivers/warp failed to build.
+make[1]: *** [package/Makefile:176: package/mtk/drivers/warp/compile] Error 1
+make[1]: Leaving directory '/workdir/openwrt'
+make: *** [/workdir/openwrt/include/toplevel.mk:233: package/mtk/drivers/warp/compile] Error 2
