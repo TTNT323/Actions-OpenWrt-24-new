@@ -1,4 +1,4 @@
-# Round 5  make exit=2  Sun Nov 29 15:16:36 UTC 2026
+# Round 6  make exit=2  Sun Nov 29 15:19:46 UTC 2026
 
 ## 错误行
 184:make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
@@ -6,20 +6,20 @@
 ## Makefile 相关
 
 ## 最后 60 行
- make[3] -C package/system/rpcd compile
- make[3] -C package/network/utils/iwinfo-ucode compile
  make[3] -C package/network/config/wifi-scripts compile
  make[3] -C package/system/urandom-seed compile
+ make[3] -C package/system/rpcd compile
+ make[3] -C package/network/utils/iwinfo-ucode compile
+ make[3] -C package/mtk/applications/mtwifi-cfg-ucode compile
  make[3] -C feeds/luci/libs/rpcd-mod-luci compile
  make[3] -C feeds/luci/libs/rpcd-mod-rrdns compile
- make[3] -C package/mtk/applications/mtwifi-cfg-ucode compile
- make[3] -C feeds/luci/modules/luci-base compile
  make[3] -C package/mtk/applications/luci-app-mtwifi-cfg compile
+ make[3] -C feeds/luci/modules/luci-base compile
+ make[3] -C package/network/utils/nftables compile
  make[3] -C package/system/fstools compile
  make[3] -C package/kernel/cryptodev-linux compile
- make[3] -C package/network/utils/nftables compile
- make[3] -C package/libs/libnetfilter-conntrack compile
  make[3] -C package/network/utils/iptables compile
+ make[3] -C package/libs/libnetfilter-conntrack compile
  make[3] -C package/mtk/applications/luci-app-turboacc-mtk compile
  make[3] -C package/mtk/drivers/warp compile
  make[3] -C package/network/services/dnsmasq compile
@@ -39,27 +39,27 @@
  make[3] -C package/network/services/hostapd compile
  make[3] -C package/network/services/ppp compile
  make[3] -C package/base-files compile
- make[3] -C feeds/luci/applications/luci-app-package-manager compile
- make[3] -C feeds/luci/applications/luci-app-firewall compile
- make[3] -C feeds/luci/modules/luci-mod-network compile
- make[3] -C feeds/luci/modules/luci-mod-status compile
- make[3] -C feeds/luci/modules/luci-mod-system compile
- make[3] -C feeds/luci/themes/luci-theme-bootstrap compile
  make[3] -C package/libs/ustream-ssl compile
- make[3] -C feeds/luci/applications/luci-app-upnp compile
- make[3] -C feeds/luci/modules/luci-lua-runtime compile
  make[3] -C feeds/packages/libs/afalg_engine compile
  make[3] -C feeds/packages/libs/libfido2 compile
  make[3] -C feeds/packages/net/openssh compile
  make[3] -C feeds/packages/net/wget compile
  make[3] -C package/libs/uclient compile
  make[3] -C package/mtk/applications/luci-app-eqos-mtk compile
- make[3] -C feeds/luci/modules/luci-mod-admin-full compile
+ make[3] -C feeds/luci/applications/luci-app-package-manager compile
+ make[3] -C feeds/luci/applications/luci-app-firewall compile
+ make[3] -C feeds/luci/modules/luci-mod-network compile
+ make[3] -C feeds/luci/modules/luci-mod-status compile
+ make[3] -C feeds/luci/modules/luci-mod-system compile
+ make[3] -C feeds/luci/themes/luci-theme-bootstrap compile
  make[3] -C package/network/services/uhttpd compile
- make[3] -C feeds/luci/modules/luci-compat compile
- make[3] -C feeds/luci/libs/luci-lib-ipkg compile
+ make[3] -C feeds/luci/applications/luci-app-upnp compile
+ make[3] -C feeds/luci/modules/luci-lua-runtime compile
  make[3] -C feeds/packages/net/xtables-addons compile
  make[3] -C package/system/opkg compile
+ make[3] -C feeds/luci/modules/luci-mod-admin-full compile
+ make[3] -C feeds/luci/modules/luci-compat compile
+ make[3] -C feeds/luci/libs/luci-lib-ipkg compile
  make[3] -C feeds/luci/collections/luci-light compile
  make[3] -C feeds/luci/collections/luci compile
  make[3] -C package/emortal/default-settings compile
