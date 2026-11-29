@@ -1,0 +1,21 @@
+## .config 里的 WPS 设置（最终）
+CONFIG_WIFI_SCRIPTS_WPS_BUTTON_DISABLED=y
+## rc.button/wps 实际提供者
+-rw-r--r-- 1 runner runner 133 Nov 29 21:56 build_dir/target-aarch64_cortex-a53_musl/root-mediatek/etc/rc.button/wps
+## wifi-scripts install 脚本里的 wps 处理
+52:	rm -f $(1)/etc/rc.button/wps
+## 单核 V=s make 的 opkg 错误（只 grep 关键行）
+make[3]: [Makefile:631: install-bin-trusted-firmware-a-mt7981-spim-nand-ddr3] Error 1 (ignored)
+make[3]: [Makefile:1237: install-bin-u-boot-mt7981_nokia_ea0326gmp] Error 1 (ignored)
+touch /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/root-mediatek/stamp/.opkg_installed
+IPKG_NO_SCRIPT=1 IPKG_INSTROOT=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/root-mediatek TMPDIR=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/root-mediatek/tmp /workdir/openwrt/staging_dir/host/bin/opkg --offline-root /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/root-mediatek --force-postinstall --add-dest root:/ --add-arch all:100 --add-arch aarch64_cortex-a53:200 install $(cat /workdir/openwrt/tmp/opkg_install_list)
+ * check_data_file_clashes: Package hostapd-common wants to install file /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/root-mediatek/etc/rc.button/wps
+	But that file is already provided by package  * wifi-scripts
+ * opkg_install_cmd: Cannot install package hostapd-common.
+ * check_data_file_clashes: Package hostapd-common wants to install file /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/root-mediatek/etc/rc.button/wps
+	But that file is already provided by package  * wifi-scripts
+ * opkg_install_cmd: Cannot install package wpad-openssl.
+make[2]: *** [package/Makefile:99: package/install] Error 255
+make[1]: *** [package/Makefile:171: /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.package_install] Error 2
+make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 2
+## 完成
