@@ -18,69 +18,8 @@ index c0db874..a740aec 100644
  	fi
  }
  
-diff --git a/package/mtk/drivers/warp/patches/008-since-v6.11-fix-platform_driver-expect-void-remove-callback.patch b/package/mtk/drivers/warp/patches/008-since-v6.11-fix-platform_driver-expect-void-remove-callback.patch
-index a56f161..d5053df 100644
---- a/package/mtk/drivers/warp/patches/008-since-v6.11-fix-platform_driver-expect-void-remove-callback.patch
-+++ b/package/mtk/drivers/warp/patches/008-since-v6.11-fix-platform_driver-expect-void-remove-callback.patch
-@@ -1,29 +1,49 @@
- --- a/warp_main.c
- +++ b/warp_main.c
--@@ -453,7 +453,7 @@ warp_probe(struct platform_device *pdev)
-+@@ -16,6 +16,19 @@
-+ 
-+ /*Main module of WHNAT, use to for register hook function and probe for wifi chip*/
-+ 
-++#include <linux/version.h>
-++
-++/* Linux 6.11 changed platform_driver.remove from int to void.
-++ * Keep one source that builds on 6.6 (int) and 6.11+ (void). */
-++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 11, 0)
-++#define WARP_REMOVE_RET        void
-++#define WARP_REMOVE_RET_ERR()  return
-++#define WARP_REMOVE_RET_OK()   do { } while (0)
-++#else
-++#define WARP_REMOVE_RET        int
-++#define WARP_REMOVE_RET_ERR()  return -1
-++#define WARP_REMOVE_RET_OK()   return 0
-++#endif
-+ #include <linux/init.h>
-+ #include <linux/module.h>
-+ 
-+@@ -453,7 +466,7 @@
-  /*
-  *
-  */
- -static int
--+static void
-++static WARP_REMOVE_RET
-  warp_remove(struct platform_device *pdev)
-  {
-  	struct warp_entry *warp;
--@@ -466,7 +466,7 @@ warp_remove(struct platform_device *pdev
-+@@ -466,7 +479,7 @@
-  	if (warp == NULL) {
-  		warp_dbg(WARP_DBG_ERR, "%s(): remove faild since can't find warp entry!\n",
-  			 __func__);
- -		return -1;
--+		return;
-++		WARP_REMOVE_RET_ERR();
-  	}
-  
-  	wed = &warp->wed;
--@@ -495,8 +495,6 @@ warp_remove(struct platform_device *pdev
-- 	warp_entry_release_pdev(warp);
-+@@ -496,7 +509,7 @@
-  	/* unregister warp msg */
-  	warp_msg_deinit(warp->idx);
---
-+ 
- -	return 0;
-++	WARP_REMOVE_RET_OK();
-  }
-  
-  /*
 diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
-index 295e5a2..aad63e7 100644
+index 295e5a2..6bd4323 100644
 --- a/target/linux/mediatek/image/filogic.mk
 +++ b/target/linux/mediatek/image/filogic.mk
 @@ -1768,14 +1768,12 @@ define Device/nokia_ea0326gmp
@@ -88,7 +27,7 @@ index 295e5a2..aad63e7 100644
    DEVICE_DTS := mt7981b-nokia-ea0326gmp
    DEVICE_DTS_DIR := ../dts
 -  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
-+  DEVICE_PACKAGES := kmod-mt_wifi kmod-conninfra kmod-warp kmod-mediatek_hnat wifi-dats wifi-profile mtwifi-cfg luci-app-mtwifi-cfg
++  DEVICE_PACKAGES := kmod-mt_wifi kmod-conninfra kmod-warp kmod-mediatek_hnat wifi-dats wifi-scripts mtwifi-cfg-ucode iwinfo-ucode luci-app-mtwifi-cfg
    UBINIZE_OPTS := -E 5
    BLOCKSIZE := 128k
    PAGESIZE := 2048
