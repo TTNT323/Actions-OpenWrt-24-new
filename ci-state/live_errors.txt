@@ -119,3 +119,33 @@ make[2]: Leaving directory '/workdir/openwrt/scripts/config'
 make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
 make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
 [fix] 使用日志: /tmp/build-1.log
+[fix] 提取完成 121 行
+[fix] 错误已回传 ci-debug
+tmp/.config-package.in:102584:error: recursive dependency detected!
+tmp/.config-package.in:102584:	symbol PACKAGE_dnsdist depends on PACKAGE_dnsdist
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:102614:error: recursive dependency detected!
+tmp/.config-package.in:102614:	symbol PACKAGE_dnsdist-full depends on PACKAGE_dnsdist-full
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:101092:error: recursive dependency detected!
+tmp/.config-package.in:101092:	symbol PACKAGE_snort3 depends on PACKAGE_snort3
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:103044:error: recursive dependency detected!
+tmp/.config-package.in:103044:	symbol PACKAGE_knot-resolver depends on PACKAGE_knot-resolver
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:100965:error: recursive dependency detected!
+tmp/.config-package.in:100965:	symbol PACKAGE_openappid depends on PACKAGE_openappid
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# No change to .config
+#
