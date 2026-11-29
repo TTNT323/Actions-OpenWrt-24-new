@@ -79,7 +79,7 @@ make[3]: *** [Makefile:234: __sub-make] Error 2
 make[3]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133'
 make[2]: *** [Makefile:117: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/.built] Error 2
 make[2]: Leaving directory '/workdir/openwrt/package/mtk/drivers/conninfra'
-time: package/mtk/drivers/conninfra/compile#0.52#0.37#0.87
+time: package/mtk/drivers/conninfra/compile#0.53#0.37#0.88
     ERROR: package/mtk/drivers/conninfra failed to build.
 make[1]: *** [package/Makefile:176: package/mtk/drivers/conninfra/compile] Error 1
 make[1]: Leaving directory '/workdir/openwrt'
