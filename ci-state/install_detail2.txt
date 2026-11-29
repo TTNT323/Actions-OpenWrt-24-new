@@ -1,0 +1,394 @@
+## 磁盘空间
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   57G   89G  40% /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   57G   89G  40% /
+
+## build-4.log 完整尾部 200 行（不过滤）
+ make[3] -C package/libs/libjson-c host-compile
+ make[3] -C package/kernel/gpio-button-hotplug compile
+ make[3] -C package/libs/ncurses host-compile
+ make[3] -C package/system/fwtool host-compile
+ make[3] -C package/system/usign host-compile
+ make[3] -C package/libs/libsepol compile
+ make[3] -C package/libs/musl-fts compile
+ make[3] -C package/system/openwrt-keyring compile
+ make[3] -C package/boot/arm-trusted-firmware-mediatek compile
+ make[3] -C package/boot/arm-trusted-firmware-tools host-compile
+ make[3] -C package/libs/sysfsutils compile
+ make[3] -C package/libs/libmnl compile
+ make[3] -C package/utils/mhz compile
+ make[3] -C feeds/luci/modules/luci-base host-compile
+ make[3] -C package/utils/lua host-compile
+ make[3] -C feeds/luci/contrib/package/csstidy host-compile
+ make[3] -C package/libs/jansson compile
+ make[3] -C package/libs/libnftnl compile
+ make[3] -C feeds/packages/libs/libcap-ng compile
+ make[3] -C package/libs/libnfnetlink compile
+ make[3] -C feeds/packages/utils/hwdata compile
+ make[3] -C feeds/packages/libs/libcbor compile
+ make[3] -C feeds/packages/libs/libevdev compile
+ make[3] -C feeds/packages/lang/lua5.4 compile
+ make[3] -C package/utils/lua5.3 compile
+ make[3] -C feeds/packages/libs/libpam compile
+ make[3] -C package/libs/libusb compile
+ make[3] -C feeds/packages/libs/gdbm compile
+ make[4] scripts/config/conf
+ make[3] -C feeds/packages/lang/perl host-compile
+ make[3] -C package/firmware/wireless-regdb compile
+ make[3] -C package/libs/gmp compile
+ make[3] -C package/libs/libnl compile
+ make[3] -C package/libs/libpcap compile
+ make[3] -C package/libs/nettle compile
+ make[3] -C package/utils/bzip2 compile
+ make[3] -C package/libs/argp-standalone compile
+ make[3] -C package/mtk/applications/mii_mgr compile
+ make[3] -C package/mtk/applications/mtk-smp compile
+ make[3] -C package/mtk/applications/mtkhqos_util compile
+ make[3] -C package/mtk/applications/regs compile
+ make[3] -C package/mtk/drivers/conninfra compile
+ make[3] -C package/mtk/drivers/wifi-profile compile
+ make[3] -C package/network/services/dropbear compile
+ make[3] -C package/network/utils/linux-atm compile
+ make[3] -C package/network/utils/resolveip compile
+ make[3] -C package/network/utils/tcpdump compile
+ make[3] -C package/system/ca-certificates compile
+ make[3] -C package/utils/fitblk compile
+ make[3] -C package/libs/libubox host-compile
+ make[3] -C package/libs/libnl-tiny compile
+ make[3] -C package/libs/libjson-c compile
+ make[3] -C package/utils/lua compile
+ make[3] -C package/libs/libmd compile
+ make[3] -C package/firmware/linux-firmware compile
+ make[3] -C package/network/utils/wireless-tools compile
+ make[3] -C package/libs/zlib compile
+ make[3] -C package/system/fwtool compile
+ make[3] -C package/system/ucert host-compile
+ make[3] -C package/libs/pcre2 compile
+ make[3] -C package/boot/uboot-mediatek compile
+ make[3] -C feeds/packages/utils/lm-sensors compile
+ make[3] -C package/network/utils/ethtool compile
+ make[3] -C feeds/luci/protocols/luci-proto-ppp compile
+ make[3] -C feeds/luci/protocols/luci-proto-ipv6 compile
+ make[3] -C feeds/luci/applications/luci-app-autoreboot compile
+ make[3] -C feeds/luci/libs/luci-lib-ip compile
+ make[3] -C feeds/luci/libs/luci-lib-jsonc compile
+ make[3] -C feeds/luci/libs/luci-lib-nixio compile
+ make[3] -C feeds/packages/libs/libudev-zero compile
+ make[3] -C feeds/packages/lang/lua-cjson compile
+ make[3] -C package/libs/libxml2 compile
+ make[3] -C package/libs/elfutils compile
+ make[3] -C package/mtk/applications/switch compile
+ make[3] -C package/network/utils/iw compile
+ make[3] -C package/system/opkg host-compile
+ make[3] -C package/libs/libubox compile
+ make[3] -C package/libs/ncurses compile
+ make[3] -C package/libs/libselinux compile
+ make[3] -C package/emortal/autocore compile
+ make[3] -C feeds/packages/utils/usbutils compile
+ make[3] -C feeds/packages/libs/db compile
+ make[3] -C package/network/ipv6/odhcp6c compile
+ make[3] -C package/libs/libbpf compile
+ make[3] -C package/system/mtd compile
+ make[3] -C package/system/urngd compile
+ make[3] -C package/system/ubus compile
+ make[3] -C package/system/uci compile
+ make[3] -C package/kernel/linux compile
+ make[3] -C package/utils/util-linux compile
+ make[3] -C package/utils/jsonfilter compile
+ make[3] -C package/system/usign compile
+ make[3] -C feeds/packages/net/cgi-io compile
+ make[3] -C feeds/packages/admin/htop compile
+ make[3] -C feeds/packages/utils/nano compile
+ make[3] -C feeds/packages/lang/perl compile
+ make[3] -C package/network/services/odhcpd compile
+ make[3] -C package/utils/ucode compile
+ make[3] -C package/utils/mtd-utils compile
+ make[3] -C package/utils/busybox compile
+ make[3] -C package/utils/e2fsprogs compile
+ make[3] -C feeds/packages/lang/perl-net-cidr-lite compile
+ make[3] -C feeds/packages/lang/perl-text-csv_xs compile
+ make[3] -C package/mtk/applications/datconf compile
+ make[3] -C package/libs/udebug compile
+ make[3] -C feeds/luci/contrib/package/lucihttp compile
+ make[3] -C package/mtk/applications/l1parser compile
+ make[3] -C feeds/luci/contrib/package/ucode-mod-html compile
+ make[3] -C feeds/luci/contrib/package/ucode-mod-lua compile
+ make[3] -C package/network/config/netifd compile
+ make[3] -C package/system/ubox compile
+ make[3] -C package/network/utils/iwinfo compile
+ make[3] -C feeds/luci/libs/luci-lib-base compile
+ make[3] -C package/network/config/wifi-scripts compile
+ make[3] -C package/system/urandom-seed compile
+ make[3] -C package/system/rpcd compile
+ make[3] -C feeds/luci/libs/rpcd-mod-luci compile
+ make[3] -C feeds/luci/libs/rpcd-mod-rrdns compile
+ make[3] -C feeds/luci/modules/luci-base compile
+ make[3] -C package/network/utils/nftables compile
+ make[3] -C package/system/fstools compile
+ make[3] -C package/kernel/cryptodev-linux compile
+ make[3] -C package/libs/libnetfilter-conntrack compile
+ make[3] -C package/network/utils/iptables compile
+ make[3] -C package/mtk/applications/luci-app-turboacc-mtk compile
+ make[3] -C package/mtk/drivers/warp compile
+ make[3] -C package/network/services/dnsmasq compile
+ make[3] -C package/network/services/shellsync compile
+ make[3] -C package/network/utils/ebtables compile
+ make[3] -C package/network/utils/fullconenat compile
+ make[3] -C package/network/utils/ipset compile
+ make[3] -C package/system/zram-swap compile
+ make[3] -C package/system/procd compile
+ make[3] -C package/boot/uboot-envtools compile
+ make[3] -C package/emortal/automount compile
+ make[3] -C package/network/config/firewall4 compile
+ make[3] -C feeds/luci/modules/luci-mod-network compile
+ make[3] -C feeds/luci/modules/luci-mod-status compile
+ make[3] -C feeds/luci/modules/luci-mod-system compile
+ make[3] -C feeds/luci/themes/luci-theme-bootstrap compile
+ make[3] -C package/libs/openssl compile
+ make[3] -C feeds/packages/net/miniupnpd compile
+ make[3] -C feeds/luci/modules/luci-lua-runtime compile
+ make[3] -C package/network/utils/iproute2 compile
+ make[3] -C package/mtk/drivers/mt_wifi compile
+ make[3] -C package/network/services/ppp compile
+ make[3] -C package/base-files compile
+ make[3] -C feeds/luci/applications/luci-app-package-manager compile
+ make[3] -C feeds/luci/applications/luci-app-firewall compile
+ make[3] -C feeds/luci/modules/luci-mod-admin-full compile
+ make[3] -C feeds/luci/applications/luci-app-upnp compile
+ make[3] -C feeds/luci/modules/luci-compat compile
+ make[3] -C feeds/luci/libs/luci-lib-ipkg compile
+ make[3] -C package/mtk/applications/luci-app-eqos-mtk compile
+ make[3] -C package/libs/ustream-ssl compile
+ make[3] -C feeds/packages/libs/afalg_engine compile
+ make[3] -C feeds/packages/libs/libfido2 compile
+ make[3] -C feeds/packages/net/openssh compile
+ make[3] -C feeds/packages/net/wget compile
+ make[3] -C package/network/services/hostapd compile
+ make[3] -C package/network/services/uhttpd compile
+ make[3] -C package/libs/uclient compile
+ make[3] -C feeds/luci/collections/luci-light compile
+ make[3] -C package/system/opkg compile
+ make[3] -C feeds/luci/collections/luci compile
+ make[3] -C package/emortal/default-settings compile
+ make[3] -C feeds/packages/net/xtables-addons compile
+ make[2] package/install
+make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
+[fix] 未识别错误模式，仅执行 make defconfig 重试
+tmp/.config-package.in:102584:error: recursive dependency detected!
+tmp/.config-package.in:102584:	symbol PACKAGE_dnsdist depends on PACKAGE_dnsdist
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:102614:error: recursive dependency detected!
+tmp/.config-package.in:102614:	symbol PACKAGE_dnsdist-full depends on PACKAGE_dnsdist-full
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:101092:error: recursive dependency detected!
+tmp/.config-package.in:101092:	symbol PACKAGE_snort3 depends on PACKAGE_snort3
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:103044:error: recursive dependency detected!
+tmp/.config-package.in:103044:	symbol PACKAGE_knot-resolver depends on PACKAGE_knot-resolver
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:100965:error: recursive dependency detected!
+tmp/.config-package.in:100965:	symbol PACKAGE_openappid depends on PACKAGE_openappid
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# No change to .config
+#
+[fix] 修复完成
+
+## build-4.log 里 package/install 之后
+ make[2] package/install
+make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
+[fix] 未识别错误模式，仅执行 make defconfig 重试
+tmp/.config-package.in:102584:error: recursive dependency detected!
+tmp/.config-package.in:102584:	symbol PACKAGE_dnsdist depends on PACKAGE_dnsdist
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:102614:error: recursive dependency detected!
+tmp/.config-package.in:102614:	symbol PACKAGE_dnsdist-full depends on PACKAGE_dnsdist-full
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:101092:error: recursive dependency detected!
+tmp/.config-package.in:101092:	symbol PACKAGE_snort3 depends on PACKAGE_snort3
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:103044:error: recursive dependency detected!
+tmp/.config-package.in:103044:	symbol PACKAGE_knot-resolver depends on PACKAGE_knot-resolver
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:100965:error: recursive dependency detected!
+tmp/.config-package.in:100965:	symbol PACKAGE_openappid depends on PACKAGE_openappid
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# No change to .config
+#
+[fix] 修复完成
+
+## V=s 单核重试 world 的最后 150 行（真实错误）
+Configuring kmod-crypto-lib-chacha20.
+Configuring kmod-crypto-lib-poly1305.
+Configuring kmodCollected errors:
+ * check_data_file_clashes: Package wifi-scripts wants to install file /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/root-mediatek/sbin/wifi
+	But that file is already provided by package  * wifi-profile
+ * opkg_install_cmd: Cannot install package wifi-scripts.
+-crypto-lib-chacha20poly1305.
+Configuring kmod-usb2.
+Configuring kmod-ipt-iprange.
+Configuring iptables-mod-iprange.
+Configuring kmod-usb3.
+Configuring kmod-ipt-compat-xtables.
+Configuring libopenssl-legacy.
+Configuring luci-app-firewall.
+Configuring kmod-nf-conncount.
+Configuring kmod-ipt-conntrack-extra.
+Configuring luci-lib-ipkg.
+Configuring hostapd-common.
+Configuring ucode-mod-nl80211.
+Configuring ucode-mod-rtnl.
+Configuring wpad-openssl.
+Configuring libpcap1.
+Configuring tcpdump.
+Configuring kmod-nf-socket.
+Configuring odhcp6c.
+Configuring kmod-udptunnel4.
+Configuring kmod-udptunnel6.
+Configuring kmod-crypto-ghash.
+Configuring kmod-nft-socket.
+Configuring kmod-ipt-ipopt.
+Configuring iptables-mod-ipopt.
+Configuring kmod-lib-zlib-inflate.
+Configuring ethtool.
+Configuring uci.
+Configuring wireless-tools.
+Configuring kmod-mediatek_hnat.
+Configuring kmod-ebtables-ipv4.
+Configuring kmod-ebtables-ipv6.
+Configuring dropbear.
+Configuring kmod-crypto-kpp.
+Configuring libpcre2.
+Configuring kmod-conninfra.
+Configuring kmod-crypto-authenc.
+Configuring kmod-cryptodev.
+Configuring libgmp10.
+Configuring luci-compat.
+Configuring mtd.
+Configuring odhcpd-ipv6only.
+Configuring kmod-ipt-hashlimit.
+Configuring eip197-mini-firmware.
+Configuring kmod-crypto-des.
+Configuring kmod-crypto-sha1.
+Configuring kmod-crypto-hw-safexcel.
+Configuring regs.
+Configuring kmod-lib-raid6.
+Configuring kmod-crypto-ccm.
+Configuring luci-app-package-manager.
+Configuring kmod-lib-lzo.
+Configuring kmod-lib-xxhash.
+Configuring kmod-lib-zstd.
+Configuring kmod-crypto-xxhash.
+Configuring kmod-fs-btrfs.
+Configuring urandom-seed.
+Configuring kmod-ipt-ipset.
+Configuring libipset13.
+Configuring ipset.
+Configuring libopenssl-devcrypto.
+Configuring luci-i18n-package-manager-zh-cn.
+Configuring kmod-ipt-iface.
+Configuring luci-proto-ppp.
+Configuring kmod-fs-autofs4.
+Configuring blockd.
+Configuring kmod-crypto-arc4.
+Configuring kmod-crypto-ecb.
+Configuring kmod-mppe.
+Configuring ppp.
+Configuring luci-mod-network.
+Configuring luci-mod-admin-full.
+Configuring libnettle8.
+Configuring kmod-leds-gpio.
+Configuring kmod-gpio-button-hotplug.
+Configuring logd.
+Configuring kmod-warp.
+Configuring kmod-mt_wifi.
+Configuring ip-bridge.
+Configuring kmod-crypto-lib-curve25519.
+Configuring kmod-wireguard.
+Configuring iptables-mod-tproxy.
+Configuring datconf-lua.
+Configuring zlib.
+Configuring openssh-keygen.
+Configuring iptables-mod-hashlimit.
+Configuring luci-proto-ipv6.
+Configuring kmod-sched-core.
+Configuring tc-tiny.
+Configuring kmod-ifb.
+Configuring luci-app-eqos-mtk.
+Configuring luci-i18n-eqos-mtk-zh-cn.
+Configuring iptables-mod-filter.
+Configuring kmod-nf-nathelper-extra.
+Configuring libfdisk1.
+Configuring kmod-ata-core.
+Configuring ca-certificates.
+Configuring kmod-nft-offload.
+Configuring libcbor0.
+Configuring libfido2-1.
+Configuring luci-app-upnp.
+Configuring uhttpd.
+Configuring iptables-mod-conntrack-extra.
+Configuring rpcd-mod-rrdns.
+Configuring uhttpd-mod-ubus.
+Configuring luci-light.
+Configuring luci.
+Configuring default-settings.
+Configuring kmod-ipt-u32.
+Configuring iptables-mod-u32.
+Configuring luci-i18n-base-zh-cn.
+Configuring default-settings-chn.
+Configuring htop.
+Configuring kmod-crypto-gcm.
+Configuring mtk-smp.
+Configuring ca-bundle.
+Configuring kmod-ipt-ipmark.
+Configuring kmod-crypto-cmac.
+Configuring ebtables-legacy-utils.
+Configuring fdisk.
+Configuring ucode-mod-digest.
+Configuring kmod-ipt-nat6.
+Configuring switch.
+Configuring ip6tables-extra.
+Configuring kmod-ipt-ipv4options.
+Configuring blkid.
+Configuring luci-i18n-upnp-zh-cn.
+Configuring kmod-nf-ipvs.
+Configuring luci-i18n-turboacc-mtk-zh-cn.
+Configuring kmod-dummy.
+Configuring wget-ssl.
+Configuring kmod-ipt-offload.
+Configuring kmod-ipt-physdev.
+Configuring wireless-regdb.
+Configuring urngd.
+Configuring mii_mgr.
+Configuring luci-i18n-firewall-zh-cn.
+Configuring ppp-mod-pppoe.
+Configuring dnsmasq-full.
+make[2]: *** [package/Makefile:99: package/install] Error 255
+make[2]: Leaving directory '/workdir/openwrt'
+make[1]: *** [package/Makefile:171: /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/stamp/.package_install] Error 2
+make[1]: Leaving directory '/workdir/openwrt'
+make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 2
