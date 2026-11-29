@@ -1,0 +1,8 @@
+拉取最新 008 补丁...
+已替换为版本感知 008 补丁
+warp_main.c: ['/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/warp_main.c']
+已修复 build_dir: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/warp/warp_main.c
+=== 校验 ===
+457:warp_remove(struct platform_device *pdev)
+458-{
+459-	struct warp_entry *warp;
