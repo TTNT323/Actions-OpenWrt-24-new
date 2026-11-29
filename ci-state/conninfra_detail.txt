@@ -1,0 +1,86 @@
+## conninfra build_dir 目录
+build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra
+
+## build-1.log 里 conninfra 附近
+102- make[3] -C package/libs/gmp compile
+103- make[3] -C package/libs/libnl compile
+104- make[3] -C package/libs/libpcap compile
+105- make[3] -C package/utils/bzip2 compile
+106- make[3] -C package/libs/argp-standalone compile
+107- make[3] -C package/mtk/applications/mii_mgr compile
+108- make[3] -C package/mtk/applications/mtk-smp compile
+109- make[3] -C package/mtk/applications/mtkhqos_util compile
+110- make[3] -C package/mtk/applications/regs compile
+111- make[3] -C package/mtk/drivers/conninfra compile
+112:    ERROR: package/mtk/drivers/conninfra failed to build.
+113-make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+114-make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
+115-[fix] 使用日志: /tmp/build-1.log
+116-[fix] 提取完成 121 行
+117-[fix] 错误已回传 ci-debug
+118-tmp/.config-package.in:102584:error: recursive dependency detected!
+119-tmp/.config-package.in:102584:	symbol PACKAGE_dnsdist depends on PACKAGE_dnsdist
+120-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+121-subsection "Kconfig recursive dependency limitations"
+122-
+123-tmp/.config-package.in:102614:error: recursive dependency detected!
+124-tmp/.config-package.in:102614:	symbol PACKAGE_dnsdist-full depends on PACKAGE_dnsdist-full
+125-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+126-subsection "Kconfig recursive dependency limitations"
+127-
+128-tmp/.config-package.in:101092:error: recursive dependency detected!
+129-tmp/.config-package.in:101092:	symbol PACKAGE_snort3 depends on PACKAGE_snort3
+130-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+131-subsection "Kconfig recursive dependency limitations"
+132-
+133-tmp/.config-package.in:103044:error: recursive dependency detected!
+134-tmp/.config-package.in:103044:	symbol PACKAGE_knot-resolver depends on PACKAGE_knot-resolver
+135-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+136-subsection "Kconfig recursive dependency limitations"
+137-
+138-tmp/.config-package.in:100965:error: recursive dependency detected!
+139-tmp/.config-package.in:100965:	symbol PACKAGE_openappid depends on PACKAGE_openappid
+140-For a resolution refer to Documentation/kbuild/kconfig-language.rst
+141-subsection "Kconfig recursive dependency limitations"
+142-
+143-#
+144-# No change to .config
+145-#
+
+## conninfra 目录下所有 .log 的错误
+--- build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra
+
+## 单核 V=s 重编 conninfra（真实错误会在这里）
+make[2]: Entering directory '/workdir/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/workdir/openwrt/scripts/config'
+make[1]: Entering directory '/workdir/openwrt'
++ mkdir -p /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ cd /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ mkdir -p bin lib stamp usr/include usr/lib
+mkdir -p /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/stamp
+touch /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/.prepared
+make[2]: Entering directory '/workdir/openwrt/package/mtk/drivers/conninfra'
+$KCONFIG_FLAGS is [CONFIG_MTK_CONNINFRA_APSOC=y  CONFIG_MTK_CONNINFRA_APSOC_MT7981=y CONFIG_CONNINFRA_EMI_SUPPORT=y  CONFIG_CONNINFRA_AUTO_UP=y]
+EXTRA_CFLAGS=  -DCONFIG_MTK_CONNINFRA_APSOC=1  -DCONFIG_MTK_CONNINFRA_APSOC_MT7981=1  -DCONFIG_CONNINFRA_EMI_SUPPORT=1  -DCONFIG_CONNINFRA_AUTO_UP=1   -DEEPROM_NAME=
+rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/.built
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/.built_check
+make -C "/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133" KCFLAGS="-fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl=target-aarch64_cortex-a53_musl -fno-caller-saves " HOSTCFLAGS="-O2 -I/workdir/openwrt/staging_dir/host/include -I/workdir/openwrt/staging_dir/hostpkg/include -I/workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/host/include -Wall -Wmissing-prototypes -Wstrict-prototypes" CROSS_COMPILE="aarch64-openwrt-linux-musl-" ARCH="arm64" KBUILD_HAVE_NLS=no KBUILD_BUILD_USER="" KBUILD_BUILD_HOST="" KBUILD_BUILD_TIMESTAMP="Sun Nov 29 08:41:39 2026" KBUILD_BUILD_VERSION="0" KBUILD_HOSTLDFLAGS="-L/workdir/openwrt/staging_dir/host/lib" CONFIG_SHELL="bash" V=''  cmd_syscalls= KBUILD_EXTRA_SYMBOLS="/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/symvers/gpio-button-hotplug.symvers" CC="aarch64-openwrt-linux-musl-gcc" KERNELRELEASE=6.6.133 SUBDIRS="/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra" CROSS_COMPILE="aarch64-openwrt-linux-musl-" ARCH="arm64" M="/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra" EXTRA_CFLAGS="  -DCONFIG_MTK_CONNINFRA_APSOC=1  -DCONFIG_MTK_CONNINFRA_APSOC_MT7981=1  -DCONFIG_CONNINFRA_EMI_SUPPORT=1  -DCONFIG_CONNINFRA_AUTO_UP=1   -DEEPROM_NAME=" CONFIG_MTK_CONNINFRA_APSOC=y  CONFIG_MTK_CONNINFRA_APSOC_MT7981=y CONFIG_CONNINFRA_EMI_SUPPORT=y  CONFIG_CONNINFRA_AUTO_UP=y modules
+make[3]: Entering directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133'
+  CC [M]  /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/platform/consys_hw.o
+/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/platform/consys_hw.c:83:19: error: initialization of 'int (*)(struct platform_device *)' from incompatible pointer type 'void (*)(struct platform_device *)' [-Werror=incompatible-pointer-types]
+   83 |         .remove = mtk_conninfra_remove,
+      |                   ^~~~~~~~~~~~~~~~~~~~
+/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/platform/consys_hw.c:83:19: note: (near initialization for 'mtk_conninfra_dev_drv.remove')
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:243: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/platform/consys_hw.o] Error 1
+make[4]: *** [/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133/Makefile:1933: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra] Error 2
+make[3]: *** [Makefile:234: __sub-make] Error 2
+make[3]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.133'
+make[2]: *** [Makefile:117: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/conninfra/.built] Error 2
+make[2]: Leaving directory '/workdir/openwrt/package/mtk/drivers/conninfra'
+time: package/mtk/drivers/conninfra/compile#0.55#0.36#0.91
+    ERROR: package/mtk/drivers/conninfra failed to build.
+make[1]: *** [package/Makefile:176: package/mtk/drivers/conninfra/compile] Error 1
+make[1]: Leaving directory '/workdir/openwrt'
+make: *** [/workdir/openwrt/include/toplevel.mk:233: package/mtk/drivers/conninfra/compile] Error 2
