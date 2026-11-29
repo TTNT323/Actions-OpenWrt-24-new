@@ -1,1 +1,1 @@
-{"phase": "initialized", "round": 0, "exit": 0, "note": "ci-debug channel pre-created; runner will overwrite on compile start"}
+{"phase":"compiling","round":1,"exit":0,"ts":"2026-11-29T11:01:13Z","repo":"TTNT323/Actions-OpenWrt-24-new","run":"46254550031"}
