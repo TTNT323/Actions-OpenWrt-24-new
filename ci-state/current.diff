@@ -1,40 +1,12 @@
-diff --git a/package/mtk/applications/mtwifi-cfg/files/netifd/mtwifi.sh b/package/mtk/applications/mtwifi-cfg/files/netifd/mtwifi.sh
-index c0db874..a740aec 100644
---- a/package/mtk/applications/mtwifi-cfg/files/netifd/mtwifi.sh
-+++ b/package/mtk/applications/mtwifi-cfg/files/netifd/mtwifi.sh
-@@ -47,6 +47,7 @@ mtwifi_vif_ap_config() {
- 	if [ -n "$ifname" ]; then
- 		logger -t "netifd-mtwifi" "add $ifname to vifidx $name"
- 		wireless_add_vif "$name" "$ifname"
-+iwpriv "$ifname" set Debug=0
- 	fi
- }
- 
-@@ -66,6 +67,7 @@ mtwifi_vif_sta_config() {
- 	if [ -n "$ifname" ]; then
- 		logger -t "netifd-mtwifi" "add $ifname to vifidx $name"
- 		wireless_add_vif "$name" "$ifname"
-+iwpriv "$ifname" set Debug=0
- 	fi
- }
- 
-diff --git a/target/linux/mediatek/image/filogic.mk b/target/linux/mediatek/image/filogic.mk
-index 295e5a2..6bd4323 100644
---- a/target/linux/mediatek/image/filogic.mk
-+++ b/target/linux/mediatek/image/filogic.mk
-@@ -1768,14 +1768,12 @@ define Device/nokia_ea0326gmp
-   DEVICE_MODEL := EA0326GMP
-   DEVICE_DTS := mt7981b-nokia-ea0326gmp
-   DEVICE_DTS_DIR := ../dts
--  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
-+  DEVICE_PACKAGES := kmod-mt_wifi kmod-conninfra kmod-warp kmod-mediatek_hnat wifi-dats wifi-scripts mtwifi-cfg-ucode iwinfo-ucode luci-app-mtwifi-cfg
-   UBINIZE_OPTS := -E 5
-   BLOCKSIZE := 128k
-   PAGESIZE := 2048
-   IMAGE_SIZE := 112640k
-   KERNEL_IN_UBI := 1  
--  IMAGES += factory.bin
--  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
-   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
- endef
- TARGET_DEVICES += nokia_ea0326gmp
+diff --git a/package/mtk/applications/mtwifi-cfg-ucode/files/usr/share/ucode/mtwifi/driver.uc b/package/mtk/applications/mtwifi-cfg-ucode/files/usr/share/ucode/mtwifi/driver.uc
+index 0db711d..42204a1 100644
+--- a/package/mtk/applications/mtwifi-cfg-ucode/files/usr/share/ucode/mtwifi/driver.uc
++++ b/package/mtk/applications/mtwifi-cfg-ucode/files/usr/share/ucode/mtwifi/driver.uc
+@@ -181,6 +181,7 @@ export function init_dbdc_card(ifname) {
+ export function apply_runtime_hooks(iface_cfg, mtwifi_ifname) {
+ 	switch(iface_cfg.mode) {
+ 		case "ap":
++			exec_iwpriv(mtwifi_ifname, "Debug", "0");
+ 			for (let uci_k, v in defs.IWPRIV_AP_CFGS) {
+ 				// v[0]=cmd, v[1]=default
+ 				let val = iface_cfg[uci_k] || v[1];
