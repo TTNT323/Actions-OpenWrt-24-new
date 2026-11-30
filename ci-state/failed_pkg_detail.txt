@@ -1,84 +1,4 @@
-## 失败包单核 V=s 重编（真实错误）  round 2
-===== package/libs/elfutils/compile =====
-make[2]: Entering directory '/workdir/openwrt/scripts/config'
-make[2]: 'conf' is up to date.
-make[2]: Leaving directory '/workdir/openwrt/scripts/config'
-make[1]: Entering directory '/workdir/openwrt'
-+ mkdir -p /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
-+ cd /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
-+ mkdir -p bin lib stamp usr/include usr/lib
-mkdir -p /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/stamp
-touch /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/.prepared
-make[2]: Entering directory '/workdir/openwrt/package/libs/toolchain'
-echo "libc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
-echo "libgcc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
-echo "libatomic" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
-echo "libstdcpp" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
-echo "libpthread" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
-echo "librt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
-make[2]: Leaving directory '/workdir/openwrt/package/libs/toolchain'
-time: package/libs/toolchain/compile#0.06#0.05#0.11
-make[2]: Entering directory '/workdir/openwrt/package/libs/zlib'
-echo "zlib" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/zlib.default.install
-make[2]: Leaving directory '/workdir/openwrt/package/libs/zlib'
-time: package/libs/zlib/compile#0.06#0.04#0.10
-make[2]: Entering directory '/workdir/openwrt/package/utils/bzip2'
-make[2]: Leaving directory '/workdir/openwrt/package/utils/bzip2'
-time: package/utils/bzip2/compile#0.10#0.06#0.15
-make[2]: Entering directory '/workdir/openwrt/package/libs/argp-standalone'
-make[2]: Leaving directory '/workdir/openwrt/package/libs/argp-standalone'
-time: package/libs/argp-standalone/compile#0.08#0.06#0.13
-make[2]: Entering directory '/workdir/openwrt/package/libs/musl-fts'
-make[2]: Leaving directory '/workdir/openwrt/package/libs/musl-fts'
-time: package/libs/musl-fts/compile#0.09#0.04#0.11
-make[2]: Entering directory '/workdir/openwrt/package/libs/elfutils'
-rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192/.built
-touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192/.built_check
-CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192=elfutils-0.192 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro   -D_GNU_SOURCE -Wno-unused-result -Wno-format-nonliteral -Wno-error=use-after-free  -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify   " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192=elfutils-0.192 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro   -D_GNU_SOURCE -Wno-unused-result -Wno-format-nonliteral -Wno-error=use-after-free  -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify   " LDFLAGS="-L/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/lib -L/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/lib -fuse-ld=bfd -znow -zrelro   " make -j1 -C /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192/. AR="aarch64-openwrt-linux-musl-gcc-ar" AS="aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192=elfutils-0.192 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro   -D_GNU_SOURCE -Wno-unused-result -Wno-format-nonliteral -Wno-error=use-after-free" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="aarch64-openwrt-linux-musl-gcc" GCC="aarch64-openwrt-linux-musl-gcc" CXX="aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CROSS="aarch64-openwrt-linux-musl-" ARCH="aarch64" ;
-make[3]: Entering directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192'
-make --no-print-directory all-recursive
-Making all in config
-make[5]: Nothing to be done for 'all'.
-Making all in lib
-aarch64-openwrt-linux-musl-gcc -D_GNU_SOURCE -DHAVE_CONFIG_H -DLOCALEDIR='"/usr/share/locale"' -I. -I..  -iquote . -I. -I../lib -I.. -I./../libelf -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify    -std=gnu99 -Wall -Wshadow -Wformat=2 -Wold-style-definition -Wstrict-prototypes -Wtrampolines -Wlogical-op -Wduplicated-cond -Wnull-dereference -Wimplicit-fallthrough=5 -Wuse-after-free=3 -Werror -Wunused -Wextra -Wstack-usage=262144   -fPIC -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192=elfutils-0.192 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro   -D_GNU_SOURCE -Wno-unused-result -Wno-format-nonliteral -Wno-error=use-after-free  -c -o xasprintf.o xasprintf.c
-In file included from system.h:44,
-                 from xasprintf.c:37:
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/byteswap.h: In function '__bswap_32':
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/byteswap.h:14:32: error: suggest parentheses around arithmetic in operand of '|' [-Werror=parentheses]
-   14 |         return __x>>24 | __x>>8&0xff00 | __x<<8&0xff0000 | __x<<24;
-      |                          ~~~~~~^~~~~~~
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/byteswap.h:14:48: error: suggest parentheses around arithmetic in operand of '|' [-Werror=parentheses]
-   14 |         return __x>>24 | __x>>8&0xff00 | __x<<8&0xff0000 | __x<<24;
-      |                                          ~~~~~~^~~~~~~~~
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/byteswap.h: In function '__bswap_64':
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/byteswap.h:19:31: error: suggest parentheses around '+' inside '<<' [-Werror=parentheses]
-   19 |         return __bswap_32(__x)+0ULL<<32 | __bswap_32(__x>>32);
-      |                ~~~~~~~~~~~~~~~^~~~~
-In file included from system.h:45:
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h: In function '__bswap32':
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:26:32: error: suggest parentheses around arithmetic in operand of '|' [-Werror=parentheses]
-   26 |         return __x>>24 | __x>>8&0xff00 | __x<<8&0xff0000 | __x<<24;
-      |                          ~~~~~~^~~~~~~
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:26:48: error: suggest parentheses around arithmetic in operand of '|' [-Werror=parentheses]
-   26 |         return __x>>24 | __x>>8&0xff00 | __x<<8&0xff0000 | __x<<24;
-      |                                          ~~~~~~^~~~~~~~~
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h: In function '__bswap64':
-/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:31:30: error: suggest parentheses around '+' inside '<<' [-Werror=parentheses]
-   31 |         return __bswap32(__x)+0ULL<<32 | __bswap32(__x>>32);
-      |                ~~~~~~~~~~~~~~^~~~~
-cc1: all warnings being treated as errors
-make[5]: *** [Makefile:508: xasprintf.o] Error 1
-make[4]: *** [Makefile:548: all-recursive] Error 1
-make[3]: *** [Makefile:464: all] Error 2
-make[3]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192'
-make[2]: *** [Makefile:127: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/elfutils-0.192/.built] Error 2
-make[2]: Leaving directory '/workdir/openwrt/package/libs/elfutils'
-time: package/libs/elfutils/compile#0.11#0.05#0.15
-    ERROR: package/libs/elfutils failed to build.
-make[1]: *** [package/Makefile:176: package/libs/elfutils/compile] Error 1
-make[1]: Leaving directory '/workdir/openwrt'
-make: *** [/workdir/openwrt/include/toplevel.mk:233: package/libs/elfutils/compile] Error 2
-===== end package/libs/elfutils =====
+## 失败包单核 V=s 重编（真实错误）  round 3
 ===== package/mtk/applications/mii_mgr/compile =====
 make[2]: Entering directory '/workdir/openwrt/scripts/config'
 make[2]: 'conf' is up to date.
@@ -97,7 +17,7 @@ echo "libstdcpp" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/
 echo "libpthread" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
 echo "librt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
 make[2]: Leaving directory '/workdir/openwrt/package/libs/toolchain'
-time: package/libs/toolchain/compile#0.07#0.03#0.12
+time: package/libs/toolchain/compile#0.08#0.04#0.12
 make[2]: Entering directory '/workdir/openwrt/package/mtk/applications/mii_mgr'
 rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/mii_mgr/.built
 touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/mii_mgr/.built_check
@@ -124,7 +44,7 @@ make[3]: *** [<builtin>: mii_mgr.o] Error 1
 make[3]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/mii_mgr'
 make[2]: *** [Makefile:38: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/mii_mgr/.built] Error 2
 make[2]: Leaving directory '/workdir/openwrt/package/mtk/applications/mii_mgr'
-time: package/mtk/applications/mii_mgr/compile#0.10#0.05#0.16
+time: package/mtk/applications/mii_mgr/compile#0.09#0.04#0.13
     ERROR: package/mtk/applications/mii_mgr failed to build.
 make[1]: *** [package/Makefile:176: package/mtk/applications/mii_mgr/compile] Error 1
 make[1]: Leaving directory '/workdir/openwrt'

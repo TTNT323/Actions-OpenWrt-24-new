@@ -1,3 +1,15 @@
+diff --git a/package/libs/elfutils/Makefile b/package/libs/elfutils/Makefile
+index 7b31331..e894335 100644
+--- a/package/libs/elfutils/Makefile
++++ b/package/libs/elfutils/Makefile
+@@ -88,6 +88,7 @@ TARGET_CFLAGS += \
+ 	-Wno-unused-result \
+ 	-Wno-format-nonliteral
+ 
++TARGET_CFLAGS += -Wno-error=parentheses
+ ifneq ($(CONFIG_GCC_USE_VERSION_11),y)
+ TARGET_CFLAGS += \
+ 	-Wno-error=use-after-free
 diff --git a/package/libs/libusb/Makefile b/package/libs/libusb/Makefile
 index 6171c31..7bb3a31 100644
 --- a/package/libs/libusb/Makefile

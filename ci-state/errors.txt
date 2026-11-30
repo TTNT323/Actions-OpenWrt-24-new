@@ -1,21 +1,12 @@
-# Round 2  make exit=2  Mon Nov 30 07:36:06 UTC 2026
+# Round 3  make exit=2  Mon Nov 30 07:43:03 UTC 2026
 
 ## 错误行
-52:make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
-198:make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
+55:make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
+210:make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
 
 ## Makefile 相关
 
 ## 最后 60 行
- make[3] -C package/kernel/cryptodev-linux compile
- make[3] -C package/libs/openssl compile
- make[3] -C package/libs/ustream-ssl compile
- make[3] -C package/network/services/uhttpd compile
- make[3] -C feeds/luci/protocols/luci-proto-ipv6 compile
- make[3] -C feeds/luci/collections/luci-light compile
- make[3] -C feeds/luci/collections/luci compile
- make[3] -C package/emortal/default-settings compile
- make[3] -C feeds/luci/applications/luci-app-autoreboot compile
  make[3] -C feeds/packages/libs/libcap-ng compile
  make[3] -C package/libs/libnfnetlink compile
  make[3] -C package/libs/libnetfilter-conntrack compile
@@ -64,6 +55,15 @@
  make[3] -C package/utils/bzip2 compile
  make[3] -C package/libs/argp-standalone compile
  make[3] -C package/libs/elfutils compile
-    ERROR: package/libs/elfutils failed to build.
+ make[3] -C package/libs/libbpf compile
+ make[3] -C package/network/utils/iproute2 compile
+ make[3] -C package/mtk/applications/luci-app-eqos-mtk compile
+ make[3] -C package/network/config/wifi-scripts compile
+ make[3] -C package/network/utils/iwinfo-ucode compile
+ make[3] -C package/mtk/applications/mtwifi-cfg-ucode compile
+ make[3] -C package/mtk/applications/luci-app-mtwifi-cfg compile
+ make[3] -C package/mtk/applications/luci-app-turboacc-mtk compile
+ make[3] -C package/mtk/applications/mii_mgr compile
+    ERROR: package/mtk/applications/mii_mgr failed to build.
 make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
 make: *** [/workdir/openwrt/include/toplevel.mk:233: world] Error 1
