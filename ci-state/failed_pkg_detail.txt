@@ -1,0 +1,184 @@
+## 失败包单核 V=s 重编（真实错误）  round 1
+===== package/libs/libusb/compile =====
+make[2]: Entering directory '/workdir/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/workdir/openwrt/scripts/config'
+make[1]: Entering directory '/workdir/openwrt'
++ mkdir -p /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ cd /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ mkdir -p bin lib stamp usr/include usr/lib
+mkdir -p /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/stamp
+touch /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/.prepared
+make[2]: Entering directory '/workdir/openwrt/package/libs/toolchain'
+echo "libc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libgcc" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libatomic" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libstdcpp" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "libpthread" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+echo "librt" >> /workdir/openwrt/staging_dir/target-aarch64_cortex-a53_musl/pkginfo/toolchain.default.install
+make[2]: Leaving directory '/workdir/openwrt/package/libs/toolchain'
+time: package/libs/toolchain/compile#0.06#0.04#0.11
+make[2]: Entering directory '/workdir/openwrt/package/libs/libusb'
+rm -f /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27/.built
+touch /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27/.built_check
+CFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27=libusb-1.0.27 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro -DPIC -fPIC  -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify " CXXFLAGS="-Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27=libusb-1.0.27 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro -DPIC -fPIC  -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify " LDFLAGS="-L/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/lib -L/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/lib -fuse-ld=bfd -znow -zrelro " make  -C /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27/. AR="aarch64-openwrt-linux-musl-gcc-ar" AS="aarch64-openwrt-linux-musl-gcc -c -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27=libusb-1.0.27 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro -DPIC -fPIC" LD="aarch64-openwrt-linux-musl-ld.bfd" NM="aarch64-openwrt-linux-musl-gcc-nm" CC="aarch64-openwrt-linux-musl-gcc" GCC="aarch64-openwrt-linux-musl-gcc" CXX="aarch64-openwrt-linux-musl-g++" RANLIB="aarch64-openwrt-linux-musl-gcc-ranlib" STRIP=aarch64-openwrt-linux-musl-strip OBJCOPY=aarch64-openwrt-linux-musl-objcopy OBJDUMP=aarch64-openwrt-linux-musl-objdump SIZE=aarch64-openwrt-linux-musl-size CROSS="aarch64-openwrt-linux-musl-" ARCH="aarch64" ;
+make[3]: Entering directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27'
+make  all-recursive
+make[4]: Entering directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27'
+Making all in libusb
+make[5]: Entering directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27/libusb'
+/bin/bash ../libtool  --tag=CC   --mode=compile aarch64-openwrt-linux-musl-gcc -DHAVE_CONFIG_H -I. -I..   -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify  -std=gnu11  -Wall -Wextra -Wshadow -Wunused -Wwrite-strings -Werror=format-security -Werror=implicit-function-declaration -Werror=implicit-int -Werror=init-self -Werror=missing-prototypes -Werror=strict-prototypes -Werror=undef -Werror=uninitialized -fvisibility=hidden -pthread -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27=libusb-1.0.27 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro -DPIC -fPIC  -c -o core.lo core.c
+libtool: compile:  aarch64-openwrt-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/usr/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include -I/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/fortify -std=gnu11 -Wall -Wextra -Wshadow -Wunused -Wwrite-strings -Werror=format-security -Werror=implicit-function-declaration -Werror=implicit-int -Werror=init-self -Werror=missing-prototypes -Werror=strict-prototypes -Werror=undef -Werror=uninitialized -fvisibility=hidden -pthread -Os -pipe -mcpu=cortex-a53 -fno-caller-saves -fno-plt -fhonour-copts -fmacro-prefix-map=/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27=libusb-1.0.27 -fstack-protector -D_FORTIFY_SOURCE=2 -Wl,-z,now -Wl,-z,relro -DPIC -fPIC -c core.c  -fPIC -DPIC -o .libs/core.o
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdint.h:20,
+                 from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/inttypes.h:9,
+                 from libusbi.h:30,
+                 from core.c:23:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/inttypes.h:12:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdarg.h:10,
+                 from libusbi.h:31:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from libusbi.h:32:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stddef.h:4:5: error: "__cplusplus" is not defined, evaluates to 0 [-Werror=undef]
+    4 | #if __cplusplus >= 201103L
+      |     ^~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stddef.h:19:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from libusbi.h:33:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdlib.h:10:5: error: "__cplusplus" is not defined, evaluates to 0 [-Werror=undef]
+   10 | #if __cplusplus >= 201103L
+      |     ^~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdlib.h:21:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/alloca.h:9,
+                 from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdlib.h:140:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sys/select.h:16,
+                 from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sys/time.h:9,
+                 from libusbi.h:35:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sys/select.h:38:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+   38 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sys/time.h:59:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+   59 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/limits.h:6,
+                 from libusb.h:44,
+                 from libusbi.h:38:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sys/types.h:57,
+                 from libusb.h:46:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:10,
+                 from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sys/types.h:70:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h: In function '__bswap32':
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:26:32: warning: suggest parentheses around arithmetic in operand of '|' [-Wparentheses]
+   26 |         return __x>>24 | __x>>8&0xff00 | __x<<8&0xff0000 | __x<<24;
+      |                          ~~~~~~^~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:26:48: warning: suggest parentheses around arithmetic in operand of '|' [-Wparentheses]
+   26 |         return __x>>24 | __x>>8&0xff00 | __x<<8&0xff0000 | __x<<24;
+      |                                          ~~~~~~^~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h: In function '__bswap64':
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/endian.h:31:30: warning: suggest parentheses around '+' inside '<<' [-Wparentheses]
+   31 |         return __bswap32(__x)+0ULL<<32 | __bswap32(__x>>32);
+      |                ~~~~~~~~~~~~~~^~~~~
+In file included from libusb.h:50:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/time.h: At top level:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/time.h:10:5: error: "__cplusplus" is not defined, evaluates to 0 [-Werror=undef]
+   10 | #if __cplusplus >= 201103L
+      |     ^~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/time.h:33:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/time.h:135:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+  135 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/poll.h:43,
+                 from os/events_posix.h:24,
+                 from libusbi.h:116:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/poll.h:47:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+   47 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/pthread.h:28,
+                 from os/threads_posix.h:24,
+                 from libusbi.h:117:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sched.h:17,
+                 from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/pthread.h:30:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sched.h:22:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+   22 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/sched.h:141:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+  141 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/pthread.h:231:5: error: "_REDIR_TIME64" is not defined, evaluates to 0 [-Werror=undef]
+  231 | #if _REDIR_TIME64
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdio.h:26,
+                 from core.c:29:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/stdio.h:28:5: error: "__cplusplus" is not defined, evaluates to 0 [-Werror=undef]
+   28 | #if __cplusplus >= 201103L
+      |     ^~~~~~~~~~~
+In file included from core.c:30:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/string.h:10:5: error: "__cplusplus" is not defined, evaluates to 0 [-Werror=undef]
+   10 | #if __cplusplus >= 201103L
+      |     ^~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/string.h:25:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+In file included from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/strings.h:12,
+                 from /workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/string.h:59:
+/workdir/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl/include/bits/alltypes.h:5:5: error: "__AARCH64EB__" is not defined, evaluates to 0 [-Werror=undef]
+    5 | #if __AARCH64EB__
+      |     ^~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [Makefile:689: core.lo] Error 1
+make[5]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27/libusb'
+make[4]: *** [Makefile:491: all-recursive] Error 1
+make[4]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27'
+make[3]: *** [Makefile:396: all] Error 2
+make[3]: Leaving directory '/workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27'
+make[2]: *** [Makefile:85: /workdir/openwrt/build_dir/target-aarch64_cortex-a53_musl/libusb-1.0.27/.built] Error 2
+make[2]: Leaving directory '/workdir/openwrt/package/libs/libusb'
+time: package/libs/libusb/compile#0.25#0.05#0.30
+    ERROR: package/libs/libusb failed to build.
+make[1]: *** [package/Makefile:176: package/libs/libusb/compile] Error 1
+make[1]: Leaving directory '/workdir/openwrt'
+make: *** [/workdir/openwrt/include/toplevel.mk:233: package/libs/libusb/compile] Error 2
+===== end package/libs/libusb =====
