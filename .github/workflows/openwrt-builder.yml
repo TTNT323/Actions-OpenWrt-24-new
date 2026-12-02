@@ -282,9 +282,9 @@ jobs:
         echo "release_tag=$(date +"%Y.%m.%d-%H%M")" >> $GITHUB_OUTPUT
         touch release.txt
         echo "immortalwrt24.10-6.6_nokia_ea0326gmp" >> release.txt
-        echo "MTK 闭源驱动 7.6.7.3 + mt7981-fw-20260601" >> release.txt
-        echo "硬件加速：HNAT/WHNAT/WARP/WED-RRO" >> release.txt
-        echo "硬件QOS：mtkhqos + eqos-mtk" >> release.txt
+        echo "MTK闭源驱动" >> release.txt
+        echo "硬件加速" >> release.txt
+        echo "硬件QOS" >> release.txt
         echo "后台：192.168.6.1" >> release.txt
         echo "账号：root" >> release.txt
         echo "密码：无" >> release.txt
