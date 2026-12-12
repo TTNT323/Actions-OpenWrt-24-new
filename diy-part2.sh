@@ -17,26 +17,8 @@ echo "=============================================================="
 
 # ------------------------------------------------------------------
 # 1. 无线日志级别降为 0（减少刷屏，登录可见）
-#
-#    新驱动用 ucode 版 mtwifi-cfg-ucode，没有 Lua 版的
-#    'wireless_add_vif ... iwpriv set Debug=0' 钩子。
-#    ucode 版在 driver.uc 里提供了现成的 exec_iwpriv()，
-#    且 apply_runtime_hooks() 在每个 AP 接口起来时被调用。
-#    在 case "ap": 后插入一行，对该接口执行 Debug=0。
 # ------------------------------------------------------------------
-DRIVER_UC="package/mtk/applications/mtwifi-cfg-ucode/files/usr/share/ucode/mtwifi/driver.uc"
-if [ -f "$DRIVER_UC" ]; then
-  if grep -q 'exec_iwpriv(mtwifi_ifname, "Debug", "0")' "$DRIVER_UC"; then
-    echo "[1] Debug=0 已存在，跳过"
-  elif grep -q 'export function apply_runtime_hooks' "$DRIVER_UC" && grep -q 'case "ap":' "$DRIVER_UC"; then
-    sed -i '/^[[:space:]]*case "ap":/a\			exec_iwpriv(mtwifi_ifname, "Debug", "0");' "$DRIVER_UC"
-    echo "[1] driver.uc 已加入 iwpriv Debug=0（AP 接口建立时执行）"
-  else
-    echo "[1] !! 警告: driver.uc 锚点变化，跳过（请人工检查）"
-  fi
-else
-  echo "[1] !! 警告: $DRIVER_UC 不存在，跳过"
-fi
+sed -i '/wireless_add_vif "$name" "$ifname"/a iwpriv "$ifname" set Debug=0' package/mtk/applications/mtwifi-cfg/files/netifd/mtwifi.sh
 
 # ------------------------------------------------------------------
 # 2. 去掉 turboacc 强依赖的 luci-app-ttyd（本机不需要 ttyd）
